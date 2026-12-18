@@ -1,0 +1,420 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>خريطة الذكاء الاصطناعي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="موقع تعليمي عربي تفاعلي يشرح التسلسل الهيكلي للذكاء الاصطناعي: AI ثم تعلم الآلة ML ثم التعلم العميق DL ثم الذكاء التوليدي GenAI. فيه رسم دوائر متداخلة قابل للنقر، وخط زمني، وجدول مقارنة، واختبار قصير. يشبه مشروع بحث مدرسي أو شرح مبسط للمفاهيم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: hero with nested-circle diagram beside a detail panel, then timeline, comparison table, quiz. */
+:root{
+  --bg:#F1F5F8; --surface:#FFFFFF; --fg:#0D2230; --muted:#46606F; --line:#D0DCE4;
+  --l1:#2563A8; --l2:#0F8B83; --l3:#B7791F; --l4:#C2410C;
+  --ok:#15803D; --bad:#B42318;
+  --display:'Cairo','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --text:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1822; --surface:#11273A; --fg:#E6F0F6; --muted:#9DB4C3; --line:#26425A;
+    --l1:#5B9BE0; --l2:#3CC1B7; --l3:#E4B04A; --l4:#F08A5D;
+    --ok:#52C27A; --bad:#F28B82; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1822; --surface:#11273A; --fg:#E6F0F6; --muted:#9DB4C3; --line:#26425A;
+  --l1:#5B9BE0; --l2:#3CC1B7; --l3:#E4B04A; --l4:#F08A5D;
+  --ok:#52C27A; --bad:#F28B82; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  direction:rtl; background:var(--bg); color:var(--fg);
+  font-family:var(--text); font-size:16px; line-height:1.8;
+  padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1080px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:focus-visible{outline:3px solid var(--l1);outline-offset:2px;border-radius:6px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:var(--l1)}.dots i:nth-child(2){background:var(--l2)}
+.dots i:nth-child(3){background:var(--l3)}.dots i:nth-child(4){background:var(--l4)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.92rem;font-weight:500}
+.nav a:hover{background:var(--surface);color:var(--fg)}
+
+/* hero */
+.hero{padding-block:20px 48px}
+.hero h1{font-weight:800;font-size:clamp(2.1rem,5.5vw,3.5rem);margin-bottom:14px}
+.hero .lead{max-width:62ch;color:var(--muted);font-size:1.08rem;margin-bottom:30px}
+.stage{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 14px 14px}
+.diagram svg{display:block;width:100%;height:auto;max-width:100%}
+.ring{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:var(--c);stroke-width:2;cursor:pointer;transition:fill .25s,stroke-width .25s}
+.ring:hover{fill:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.ring.on{fill:color-mix(in srgb,var(--c) 32%,var(--surface));stroke-width:4}
+.lab-en{font-family:var(--display);font-weight:800;font-size:21px;fill:var(--fg);pointer-events:none}
+.lab-ar{font-family:var(--text);font-weight:500;font-size:12.5px;fill:var(--fg);pointer-events:none}
+.caption{margin-top:10px;text-align:center;color:var(--muted);font-size:.9rem}
+
+.right{min-width:0;display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tab{font:inherit;cursor:pointer;background:var(--surface);color:var(--fg);border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.tab b{font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.2}
+.tab span{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.35}
+.tab[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.tab[aria-pressed="true"] span{color:var(--fg)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.badge{font-family:var(--display);font-weight:800;font-size:1.15rem;min-width:64px;text-align:center;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 20%,var(--surface));border:1.5px solid var(--c);flex:none}
+.panel h2{font-size:1.5rem}
+.panel .en{color:var(--muted);font-size:.9rem;direction:ltr;text-align:right}
+.panel .def{font-size:1.05rem;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0}
+.facts div{min-width:0}
+.facts dt{font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.facts dd{margin:0;font-size:.97rem}
+.facts ul{margin:0;padding-inline-start:18px}
+.facts .wide{grid-column:1/-1}
+.rel{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.95rem}
+
+/* sections */
+section{padding-block:44px;scroll-margin-top:8px}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+section h2.t{font-size:clamp(1.5rem,3.6vw,2.1rem);margin-bottom:10px}
+section .intro{color:var(--muted);max-width:60ch;margin-bottom:26px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.tl .yr{font-family:var(--display);font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.chip{font-family:var(--display);font-weight:600;font-size:.8rem;padding:2px 12px;border-radius:999px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));white-space:nowrap}
+
+/* table */
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.95rem}
+th,td{padding:12px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead th{font-family:var(--display);font-weight:800;font-size:1rem;background:color-mix(in srgb,var(--fg) 5%,var(--surface))}
+tbody th{font-weight:600;color:var(--muted);width:130px}
+.hd{display:inline-flex;align-items:center;gap:7px}
+.hd i{width:10px;height:10px;border-radius:50%;background:var(--c);display:block}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:760px}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--l2);width:0;transition:width .3s}
+.q{font-size:1.12rem;font-weight:500;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:inherit;cursor:pointer;text-align:right;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;min-width:0}
+.opt b{font-family:var(--display);font-weight:800}
+.opt span{font-size:.85rem;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.opt.badc{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.fb{min-height:3.4em;margin-top:16px;font-size:.97rem}
+.fb strong{font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fg);color:var(--bg);border:0;border-radius:10px;padding:10px 22px;margin-top:8px}
+.btn[hidden]{display:none}
+.score{font-family:var(--display);font-weight:800;font-size:2.4rem;margin:6px 0}
+
+footer{padding-block:36px 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+footer h3{font-size:1.05rem;color:var(--fg);margin-bottom:8px}
+footer ul{margin:0 0 22px;padding-inline-start:20px}
+.fill{border-bottom:1.5px dashed var(--muted);padding:0 8px;color:var(--fg)}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .diagram{max-width:460px;width:100%;margin-inline:auto}
+}
+@media (max-width:560px){
+  .facts{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .tl li{grid-template-columns:62px minmax(0,1fr);}
+  .tl .chip{grid-column:2;justify-self:start}
+  .panel{padding:18px}
+  .tab span{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>خريطة الذكاء الاصطناعي</div>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="#timeline">الخط الزمني</a>
+      <a href="#compare">المقارنة</a>
+      <a href="#quiz">اختبر نفسك</a>
+      <a href="#refs">المراجع</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>الذكاء الاصطناعي، من الأعم إلى الأحدث</h1>
+      <p class="lead">كثيرون يستخدمون <span class="ltr">AI</span> و<span class="ltr">ML</span> و<span class="ltr">DL</span> و<span class="ltr">GenAI</span> كأنها كلمة واحدة. في الحقيقة هي أربعة مستويات، كل مستوى داخل الذي قبله. اضغط على أي دائرة لترى أين تقع التقنية وما الذي يميزها.</p>
+
+      <div class="stage">
+        <div class="diagram">
+          <svg viewBox="0 0 400 420" role="img" aria-label="أربع دوائر متداخلة: الذكاء الاصطناعي يحتوي تعلم الآلة، الذي يحتوي التعلم العميق، الذي يحتوي الذكاء التوليدي">
+            <circle class="ring" data-i="0" style="--c:var(--l1)" cx="200" cy="215" r="195"/>
+            <circle class="ring" data-i="1" style="--c:var(--l2)" cx="200" cy="262" r="148"/>
+            <circle class="ring" data-i="2" style="--c:var(--l3)" cx="200" cy="309" r="101"/>
+            <circle class="ring" data-i="3" style="--c:var(--l4)" cx="200" cy="356" r="54"/>
+            <text class="lab-en" x="200" y="42" text-anchor="middle">AI</text>
+            <text class="lab-ar" x="200" y="60" text-anchor="middle">الذكاء الاصطناعي</text>
+            <text class="lab-en" x="200" y="136" text-anchor="middle">ML</text>
+            <text class="lab-ar" x="200" y="154" text-anchor="middle">تعلّم الآلة</text>
+            <text class="lab-en" x="200" y="230" text-anchor="middle">DL</text>
+            <text class="lab-ar" x="200" y="248" text-anchor="middle">التعلّم العميق</text>
+            <text class="lab-en" x="200" y="357" text-anchor="middle">GenAI</text>
+            <text class="lab-ar" x="200" y="377" text-anchor="middle">التوليدي</text>
+          </svg>
+          <p class="caption">كل <span class="ltr">DL</span> هو <span class="ltr">ML</span>، وكل <span class="ltr">ML</span> هو <span class="ltr">AI</span>، والعكس غير صحيح.</p>
+        </div>
+
+        <div class="right">
+          <div class="tabs" id="tabs" role="group" aria-label="اختر المستوى"></div>
+          <div class="panel" id="panel" aria-live="polite" style="--c:var(--l1)">
+            <div class="panel-head">
+              <span class="badge ltr" id="pBadge">AI</span>
+              <div>
+                <h2 id="pName"></h2>
+                <p class="en" id="pEn"></p>
+              </div>
+            </div>
+            <p class="def" id="pDef"></p>
+            <dl class="facts">
+              <div><dt>بدأ في</dt><dd id="pYear"></dd></div>
+              <div><dt>كيف يعمل</dt><dd id="pHow"></dd></div>
+              <div class="wide"><dt>أمثلة</dt><dd><ul id="pEx"></ul></dd></div>
+              <div class="wide"><dt>حدوده</dt><dd id="pLimit"></dd></div>
+            </dl>
+            <p class="rel" id="pRel"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="timeline">
+      <p class="eyebrow">متى ظهر كل مستوى</p>
+      <h2 class="t">من اختبار تورينج إلى ChatGPT</h2>
+      <p class="intro">لم تظهر المستويات الأربعة معًا. بدأ الذكاء الاصطناعي نظريًا، ثم جاءت البيانات والمعالجات القوية فتوسّع التعلّم، ثم ظهر التوليد.</p>
+      <ol class="tl" id="tl"></ol>
+    </section>
+
+    <section id="compare">
+      <p class="eyebrow">مقارنة سريعة</p>
+      <h2 class="t">ما الفرق بينها عمليًا؟</h2>
+      <p class="intro">الجدول يقارن المستويات الأربعة من حيث الفكرة والبيانات والمخرجات والخطر الأبرز.</p>
+      <div class="tscroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col"><span class="hd" style="--c:var(--l1)"><i></i><span class="ltr">AI</span></span></th>
+              <th scope="col"><span class="hd" style="--c:var(--l2)"><i></i><span class="ltr">ML</span></span></th>
+              <th scope="col"><span class="hd" style="--c:var(--l3)"><i></i><span class="ltr">DL</span></span></th>
+              <th scope="col"><span class="hd" style="--c:var(--l4)"><i></i><span class="ltr">GenAI</span></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">الفكرة</th><td>محاكاة سلوك ذكي</td><td>التعلّم من البيانات</td><td>شبكات عصبونية متعددة الطبقات</td><td>إنتاج محتوى جديد</td></tr>
+            <tr><th scope="row">المدخلات المعتادة</th><td>قواعد ومعرفة يكتبها الإنسان</td><td>بيانات مهيكلة مثل الجداول</td><td>بيانات خام ضخمة: صور وصوت ونص</td><td>كميات هائلة من النصوص والصور</td></tr>
+            <tr><th scope="row">استخراج الميزات</th><td>يدوي</td><td>غالبًا يدوي</td><td>تلقائي</td><td>تلقائي</td></tr>
+            <tr><th scope="row">المخرجات</th><td>قرار أو إجراء</td><td>تصنيف أو توقّع</td><td>تعرّف دقيق على الأنماط</td><td>نص أو صورة أو صوت أو كود جديد</td></tr>
+            <tr><th scope="row">الموارد</th><td>تتفاوت</td><td>حاسوب عادي غالبًا</td><td>وحدات معالجة رسومية GPU</td><td>مراكز بيانات وتكلفة تدريب مرتفعة جدًا</td></tr>
+            <tr><th scope="row">مثال</th><td>برنامج شطرنج يبحث عن أفضل نقلة</td><td>فلتر البريد المزعج</td><td>التعرّف على الوجوه</td><td>مساعد دردشة يكتب ملخصًا</td></tr>
+            <tr><th scope="row">أبرز خطر</th><td>جمود القواعد أمام مواقف جديدة</td><td>بيانات رديئة تعطي نتائج رديئة</td><td>قرارات يصعب تفسيرها</td><td>الهلوسة والتحيز</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <p class="eyebrow">اختبر نفسك</p>
+      <h2 class="t">في أي مستوى تقع هذه التقنية؟</h2>
+      <p class="intro">اختر أضيق مستوى ينطبق على الحالة. مثلًا، إذا كانت الحالة تعلّمًا عميقًا فالجواب <span class="ltr">DL</span> وليس <span class="ltr">AI</span>.</p>
+      <div class="quiz" id="quizBox">
+        <div class="qmeta"><span id="qn"></span><span id="qs"></span></div>
+        <div class="bar"><i id="qbar"></i></div>
+        <p class="q" id="qt"></p>
+        <div class="opts" id="qo"></div>
+        <p class="fb" id="qf" aria-live="polite"></p>
+        <button class="btn" id="qnext" hidden>التالي</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="refs">
+    <h3>مراجع للبحث</h3>
+    <ul>
+      <li>Alan Turing, <span class="ltr">Computing Machinery and Intelligence</span> (1950).</li>
+      <li>Arthur Samuel, <span class="ltr">Some Studies in Machine Learning Using the Game of Checkers</span> (1959).</li>
+      <li>LeCun, Bengio, Hinton, <span class="ltr">Deep Learning</span>, مجلة Nature (2015).</li>
+      <li>Goodfellow وآخرون، <span class="ltr">Generative Adversarial Nets</span> (2014).</li>
+      <li>Vaswani وآخرون، <span class="ltr">Attention Is All You Need</span> (2017).</li>
+    </ul>
+    <p>إعداد: <span class="fill" contenteditable="true" role="textbox" aria-label="اسم الطالب">اكتب اسمك هنا</span> &nbsp; الفصل: <span class="fill" contenteditable="true" role="textbox" aria-label="الفصل">........</span></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var L=[
+    {id:'AI',ar:'الذكاء الاصطناعي',en:'Artificial Intelligence',c:'var(--l1)',year:'1956، حين صيغ المصطلح في مؤتمر دارتموث',
+     def:'أي نظام حاسوبي ينفذ مهمة تحتاج عادةً إلى ذكاء بشري، مثل الاستدلال واتخاذ القرار وحل المشكلات.',
+     how:'بقواعد وبحث ومنطق يكتبها المبرمج، أو بالتعلّم من البيانات.',
+     ex:['برنامج شطرنج يبحث عن أفضل نقلة','نظام خبير يشخّص الأعطال بقواعد "إذا حدث كذا فافعل كذا"','تخطيط أقصر مسار في تطبيقات الخرائط'],
+     limit:'القواعد اليدوية لا تغطي كل الحالات، وأي موقف غير متوقع قد يربكها.',
+     rel:'هذا هو المستوى الأوسع. كل ما يأتي بعده يقع داخله.'},
+    {id:'ML',ar:'تعلّم الآلة',en:'Machine Learning',c:'var(--l2)',year:'1959، حين استخدم آرثر صامويل التعبير مع برنامج الداما',
+     def:'فرع من الذكاء الاصطناعي تتعلم فيه الآلة الأنماط من البيانات بدل أن تُكتب لها القواعد، وتتحسن كلما رأت أمثلة أكثر.',
+     how:'تعلّم موجَّه بأمثلة معنونة، أو غير موجَّه يكتشف المجموعات، أو تعزيزي يتعلم بالمكافأة والعقاب.',
+     ex:['فلتر البريد المزعج','توقّع سعر شقة من المساحة والحي','اقتراح منتجات بحسب سلوك المشترين'],
+     limit:'يعتمد على جودة البيانات، وغالبًا يحتاج إنسانًا يختار الميزات المهمة، ويتعثر مع الصور والصوت الخام.',
+     rel:'كل نظام تعلّم آلة هو ذكاء اصطناعي، لكن ليس كل ذكاء اصطناعي يتعلم من البيانات.'},
+    {id:'DL',ar:'التعلّم العميق',en:'Deep Learning',c:'var(--l3)',year:'2012، حين حقق AlexNet قفزة في مسابقة ImageNet',
+     def:'فرع من تعلّم الآلة يستخدم شبكات عصبونية اصطناعية متعددة الطبقات، وتستخرج الميزات بنفسها من البيانات الخام.',
+     how:'تمر البيانات عبر طبقات متتالية، كل طبقة تلتقط تفاصيل أعقد من التي قبلها، من الحواف البسيطة إلى الوجه الكامل.',
+     ex:['التعرّف على الوجوه في الصور','تحويل الكلام المنطوق إلى نص','رؤية السيارات ذاتية القيادة'],
+     limit:'يحتاج بيانات ضخمة ومعالجات قوية، ويصعب تفسير قراراته لأنه يشبه صندوقًا أسود.',
+     rel:'كل نظام تعلّم عميق هو تعلّم آلة، لكن كثيرًا من خوارزميات تعلّم الآلة لا تستخدم شبكات عميقة.'},
+    {id:'GenAI',ar:'الذكاء الاصطناعي التوليدي',en:'Generative AI',c:'var(--l4)',year:'2014 مع GANs، وانتشر في 2022',
+     def:'نماذج تعلّم عميق تنتج محتوى جديدًا، مثل نص أو صورة أو صوت أو كود، بدل الاكتفاء بالتصنيف أو التوقّع.',
+     how:'تتعلم توزيع البيانات التي دُرّبت عليها ثم تولّد عينات جديدة تشبهها، وأشهر بنيتين: Transformer ونماذج الانتشار.',
+     ex:['مساعدات الدردشة النصية','توليد الصور من وصف مكتوب','كتابة الكود واقتراح إكماله'],
+     limit:'قد "تهلوس" فتقدم معلومة خاطئة بثقة، وقد ترث تحيزات بيانات التدريب.',
+     rel:'الذكاء التوليدي يقع داخل التعلّم العميق، لأن معظم نماذجه شبكات عميقة.'}
+  ];
+  var rings=document.querySelectorAll('.ring');
+  var tabs=document.getElementById('tabs');
+  var tabEls=[];
+  L.forEach(function(l,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='tab';b.style.setProperty('--c',l.c);
+    b.setAttribute('aria-pressed','false');
+    var n=document.createElement('b');n.className='ltr';n.textContent=l.id;
+    var s=document.createElement('span');s.textContent=l.ar;
+    b.appendChild(n);b.appendChild(s);
+    b.addEventListener('click',function(){pick(i)});
+    tabs.appendChild(b);tabEls.push(b);
+  });
+  function $(id){return document.getElementById(id)}
+  function pick(i){
+    var l=L[i];
+    $('panel').style.setProperty('--c',l.c);
+    $('pBadge').textContent=l.id;
+    $('pName').textContent=l.ar;
+    $('pEn').textContent=l.en;
+    $('pDef').textContent=l.def;
+    $('pYear').textContent=l.year;
+    $('pHow').textContent=l.how;
+    $('pLimit').textContent=l.limit;
+    $('pRel').textContent=l.rel;
+    var ul=$('pEx');ul.textContent='';
+    l.ex.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+    rings.forEach(function(r,k){r.classList.toggle('on',k===i)});
+    tabEls.forEach(function(t,k){t.setAttribute('aria-pressed',k===i?'true':'false')});
+  }
+  rings.forEach(function(r){r.addEventListener('click',function(){pick(+r.getAttribute('data-i'))})});
+  pick(0);
+
+  /* timeline */
+  var T=[
+    ['1950','آلان تورينج ينشر "آلات الحوسبة والذكاء" ويقترح اختبار المحاكاة.',0],
+    ['1956','مؤتمر دارتموث يطلق مصطلح "الذكاء الاصطناعي" ويؤسس المجال.',0],
+    ['1959','آرثر صامويل يستخدم تعبير "تعلّم الآلة" لبرنامج يتعلم لعب الداما.',1],
+    ['1986','انتشار خوارزمية الانتشار العكسي بين الباحثين، وهي أساس تدريب الشبكات العصبونية.',2],
+    ['2012','AlexNet يتفوق بفارق كبير في مسابقة ImageNet، وتبدأ مرحلة التعلّم العميق.',2],
+    ['2014','تقديم الشبكات التوليدية التنافسية GANs لتوليد صور جديدة.',3],
+    ['2017','ورقة "Attention Is All You Need" تقدّم بنية Transformer.',3],
+    ['2022','إطلاق ChatGPT في نوفمبر، فيصل الذكاء التوليدي إلى ملايين المستخدمين.',3]
+  ];
+  var tl=$('tl');
+  T.forEach(function(r){
+    var l=L[r[2]];
+    var li=document.createElement('li');
+    var y=document.createElement('span');y.className='yr';y.textContent=r[0];
+    var p=document.createElement('span');p.textContent=r[1];
+    var c=document.createElement('span');c.className='chip ltr';c.style.setProperty('--c',l.c);c.textContent=l.id;
+    li.appendChild(y);li.appendChild(p);li.appendChild(c);tl.appendChild(li);
+  });
+
+  /* quiz */
+  var Q=[
+    {t:'نظام يشخّص عطل السيارة بقواعد "إذا حدث كذا فافعل كذا" كتبها مهندسون، ولا يتعلم من أي بيانات.',a:0,e:'القواعد مكتوبة يدويًا ولا يوجد تعلّم، فهو ذكاء اصطناعي تقليدي.'},
+    {t:'فلتر بريد يتعلم من آلاف الرسائل المصنّفة مسبقًا ويستخدم شجرة قرار ليقرر أي رسالة مزعجة.',a:1,e:'يتعلم من بيانات مهيكلة بخوارزمية كلاسيكية، وهذا تعلّم آلة دون شبكات عميقة.'},
+    {t:'تطبيق يتعرف على الوجوه في الصور بشبكة عصبونية التفافية من عشرات الطبقات.',a:2,e:'شبكة عصبونية عميقة تستخرج الميزات بنفسها وتصنّف ولا تولّد شيئًا جديدًا، فهي تعلّم عميق.'},
+    {t:'أداة تكتب نص رسالة رسمية كاملة انطلاقًا من وصف في سطر واحد.',a:3,e:'تنتج نصًا جديدًا لم يكن موجودًا، وهذه علامة الذكاء التوليدي.'},
+    {t:'موقع يتوقع سعر الشقة من المساحة وعدد الغرف باستخدام الانحدار الخطي.',a:1,e:'يتعلم من بيانات جدولية بخوارزمية بسيطة، فهو تعلّم آلة.'},
+    {t:'برنامج شطرنج يجرّب النقلات المحتملة ويختار أفضلها بخوارزمية Minimax، دون تدريب على بيانات.',a:0,e:'يعتمد على بحث وقواعد لا على التعلّم، فهو ذكاء اصطناعي.'},
+    {t:'نظام يحوّل كلام المعلم إلى نص مكتوب باستخدام شبكة عصبونية عميقة، دون أن يؤلف شيئًا جديدًا.',a:2,e:'شبكة عميقة تتعرف على الأنماط الصوتية وتحوّلها، فهي تعلّم عميق وليست توليدًا.'}
+  ];
+  var qi=0,score=0,done=false;
+  function ar(n){return n.toLocaleString('ar-EG')}
+  function render(){
+    done=false;
+    var q=Q[qi];
+    $('qn').textContent='السؤال '+ar(qi+1)+' من '+ar(Q.length);
+    $('qs').textContent='النقاط: '+ar(score);
+    $('qbar').style.width=(qi/Q.length*100)+'%';
+    $('qt').textContent=q.t;
+    $('qf').textContent='';
+    $('qnext').hidden=true;
+    var o=$('qo');o.textContent='';
+    L.forEach(function(l,i){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.style.setProperty('--c',l.c);
+      var n=document.createElement('b');n.className='ltr';n.textContent=l.id;
+      var s=document.createElement('span');s.textContent=l.ar;
+      b.appendChild(n);b.appendChild(s);
+      b.addEventListener('click',function(){answer(i)});
+      o.appendChild(b);
+    });
+  }
+  function answer(i){
+    if(done)return;done=true;
+    var q=Q[qi],btns=$('qo').children;
+    for(var k=0;k<btns.length;k++){btns[k].disabled=true}
+    btns[q.a].classList.add('good');
+    var f=$('qf');f.textContent='';
+    var st=document.createElement('strong');
+    if(i===q.a){score++;st.textContent='إجابة صحيحة. '}
+    else{btns[i].classList.add('badc');st.textContent='إجابة غير صحيحة. '}
+    f.appendChild(st);f.appendChild(document.createTextNode(q.e));
+    $('qs').textContent='النقاط: '+ar(score);
+    var nx=$('qnext');nx.textContent=qi===Q.length-1?'عرض النتيجة':'التالي';nx.hidden=false;
+  }
+  $('qnext').addEventListener('click',function(){
+    if(qi<Q.length-1){qi++;render()}else{finish()}
+  });
+  function finish(){
+    $('qn').textContent='انتهى الاختبار';
+    $('qs').textContent='';
+    $('qbar').style.width='100%';
+    $('qt').textContent='';
+    $('qo').textContent='';
+    var f=$('qf');f.textContent='';
+    var s=document.createElement('p');s.className='score';s.textContent=ar(score)+' من '+ar(Q.length);
+    var m=document.createElement('p');
+    m.textContent=score>=6?'ممتاز، فهمت التسلسل جيدًا.':score>=4?'جيد. راجع الفرق بين التعلّم الآلي والعميق ثم أعد المحاولة.':'أعد قراءة الخريطة في الأعلى ثم جرّب مرة أخرى.';
+    f.appendChild(s);f.appendChild(m);
+    var nx=$('qnext');nx.textContent='أعد الاختبار';nx.hidden=false;
+    nx.onclick=function(){qi=0;score=0;nx.onclick=null;render()};
+  }
+  render();
+})();
+</script>
+
+</body></html>
